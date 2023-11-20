@@ -4098,6 +4098,7 @@ const
 	isc_dpb_upgrade_db = byte(97);
 	isc_dpb_parallel_workers = byte(100);
 	isc_dpb_worker_attach = byte(101);
+	isc_dpb_owner = byte(102);
 	isc_dpb_max_blob_cache_size = byte(103);
 	isc_dpb_max_inline_blob_size = byte(104);
 	isc_dpb_address = byte(1);
