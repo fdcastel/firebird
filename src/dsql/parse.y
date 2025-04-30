@@ -703,6 +703,8 @@ using namespace Firebird;
 // tokens added for Firebird 6.0
 
 %token <metaNamePtr> ANY_VALUE
+%token <metaNamePtr> GREATEST
+%token <metaNamePtr> LEAST
 
 // precedence declarations for expression evaluation
 
@@ -4452,6 +4454,8 @@ keyword_or_column
 	| VARBINARY
 	| WINDOW
 	| WITHOUT
+	| GREATEST				// added in FB 5.5 (backported from 6.0)
+	| LEAST
 	;
 
 col_opt
@@ -8495,8 +8499,10 @@ system_function_std_syntax
 	| EXP
 	| FLOOR
 	| GEN_UUID
+	| GREATEST
 	| HEX_DECODE
 	| HEX_ENCODE
+	| LEAST
 	| LEFT
 	| LN
 	| LOG

@@ -389,3 +389,16 @@ Firebird 5.0
 	TIMEZONE_NAME
 	UNICODE_CHAR
 	UNICODE_VAL
+
+Firebird 5.5 (backported from 6.0)
+----------------------------------
+
+  Added as reserved words:
+
+    GREATEST
+    LEAST
+
+  Added as non-reserved words:
+
+    ANY_VALUE
+    OWNER
