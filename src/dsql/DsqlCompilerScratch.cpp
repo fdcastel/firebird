@@ -297,8 +297,6 @@ void DsqlCompilerScratch::putLocalVariables(CompoundStmtNode* parameters, USHORT
 	{
 		auto parameter = *ptr;
 
-		putDebugSrcInfo(parameter->line, parameter->column);
-
 		if (const auto varNode = nodeAs<DeclareVariableNode>(parameter))
 		{
 			dsql_fld* field = varNode->dsqlDef->type;
@@ -345,7 +343,10 @@ void DsqlCompilerScratch::putLocalVariables(CompoundStmtNode* parameters, USHORT
 	for (const auto parameter : parameters->statements)
 	{
 		if (const auto varNode = nodeAs<DeclareVariableNode>(parameter))
+		{
+			putDebugSrcInfo(parameter->line, parameter->column);
 			putLocalVariableInit(*declVarIt++, varNode);
+		}
 	}
 
 	if (!(flags & DsqlCompilerScratch::FLAG_SUB_ROUTINE))
