@@ -101,6 +101,32 @@ public:
 		return specified;
 	}
 
+	// TriState-compatible API (as in master's Firebird::TriState), to ease backports.
+	bool asBool() const
+	{
+		return specified && value;
+	}
+
+	T valueOr(T otherValue) const
+	{
+		return specified ? value : otherValue;
+	}
+
+	void reset()
+	{
+		NullableClear<T>::clear(value);
+		specified = false;
+	}
+
+	bool toggle()
+	{
+		if (!specified)
+			return false;
+
+		value = !value;
+		return true;
+	}
+
 public:
 	T value;
 	bool specified;
