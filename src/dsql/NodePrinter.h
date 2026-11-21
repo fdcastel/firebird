@@ -266,6 +266,12 @@ public:
 			print(s, *array);
 	}
 
+	void print(const Firebird::string& s, const Firebird::TriState& triState)
+	{
+		if (triState.isAssigned())
+			print(s, triState.asBool());
+	}
+
 	template <typename T>
 	void print(const Firebird::string& s, const BaseNullable<T>& nullable)
 	{

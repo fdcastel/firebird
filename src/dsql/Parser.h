@@ -34,6 +34,7 @@
 #include "../dsql/StmtNodes.h"
 #include "../jrd/RecordSourceNodes.h"
 #include "../common/classes/Nullable.h"
+#include "../common/classes/TriState.h"
 #include "../common/classes/stack.h"
 
 #include "gen/parse.h"
